@@ -5,176 +5,179 @@
 
 using namespace std;
 
-class Manager;
-void handleMenu(Manager* mgr, string title);
-void runSystem();
+class BaseManager;
+void xuLyMenu(BaseManager* quanLy, string tieuDe);
+void chayHeThong();
 
 int main() {
-    runSystem();
+    chayHeThong();
     return 0;
 }
 
-struct Classroom {
+struct LopHoc {
     string maLop, tenLop, chuyenNganh, phanLoai;
 };
 
-struct Student {
+struct SinhVien {
     string maSV, tenSV, ngaySinh, email, sdt;
 };
 
-class Manager {
+class BaseManager {
 public:
     virtual void hienThi() = 0;
     virtual void themMoi() = 0;
     virtual void xoa() = 0;
     virtual void capNhat() = 0;
-    virtual ~Manager() {}
+    virtual ~BaseManager() {}
 };
 
-class ClassroomManager : public Manager {
+class QuanLyLopHoc : public BaseManager {
 private:
-    vector<Classroom> ds;
+    vector<LopHoc> danhSach;
 public:
     void hienThi() override {
         cout << "\n--- DS LOP HOC ---\n";
-        cout << left << setw(10) << "Ma" << setw(15) << "Ten" << setw(15) << "Nganh" << "Loai" << endl;
-        for (int i = 0; i < ds.size(); i++) {
-            Classroom x = ds[i];
-            cout << left << setw(10) << x.maLop << setw(15) << x.tenLop << setw(15) << x.chuyenNganh << x.phanLoai << endl;
+        cout << left << setw(10) << "Ma" << setw(15) << "Ten"
+             << setw(15) << "Nganh" << "Loai" << endl;
+        for (int i = 0; i < danhSach.size(); i++) {
+            LopHoc item = danhSach[i];
+            cout << left << setw(10) << item.maLop
+                 << setw(15) << item.tenLop
+                 << setw(15) << item.chuyenNganh
+                 << item.phanLoai << endl;
         }
     }
 
     void themMoi() override {
-        Classroom x;
-        cout << "Ma lop: "; 
-		cin >> x.maLop; 
-		cin.ignore();
-        cout << "Ten lop: "; 
-		getline(cin, x.tenLop);
-        cout << "Chuyen nganh: "; 
-		getline(cin, x.chuyenNganh);
-        cout << "Phan loai: "; 
-		getline(cin, x.phanLoai);
-        ds.push_back(x);
+        LopHoc item;
+        cout << "Ma lop: ";
+        cin >> item.maLop;
+        cin.ignore();
+        cout << "Ten lop: ";
+        getline(cin, item.tenLop);
+        cout << "Chuyen nganh: ";
+        getline(cin, item.chuyenNganh);
+        cout << "Phan loai: ";
+        getline(cin, item.phanLoai);
+        danhSach.push_back(item);
     }
 
     void xoa() override {
-        string ma; cout << "Ma lop can xoa: "; 
-		cin >> ma;
-        for (int i = 0; i < (int)ds.size(); i++) {
-            if (ds[i].maLop == ma) { 
-			ds.erase(ds.begin() + i); 
-			cout << "Da xoa!\n"; 
-			return; 
-			}
+        string ma;
+        cout << "Ma lop can xoa: ";
+        cin >> ma;
+        for (int i = 0; i < danhSach.size(); i++) {
+            if (danhSach[i].maLop == ma) {
+                danhSach.erase(danhSach.begin() + i);
+                cout << "Da xoa!\n";
+                return;
+            }
         }
         cout << "Khong tim thay!\n";
     }
 
     void capNhat() override {
-        string ma; cout << "Ma lop can sua: "; cin >> ma;
-        for (int i = 0; i < (int)ds.size(); i++) {
-            if (ds[i].maLop == ma) { 
-                cin.ignore(); 
-                cout << "Ten moi: "; 
-				getline(cin, ds[i].tenLop); 
-                cout << "Xong!\n"; 
-				return; 
+        string ma;
+        cout << "Ma lop can sua: ";
+        cin >> ma;
+        for (int i = 0; i < danhSach.size(); i++) {
+            if (danhSach[i].maLop == ma) {
+                cin.ignore();
+                cout << "Ten moi: ";
+                getline(cin, danhSach[i].tenLop);
+                cout << "Xong!\n";
+                return;
             }
         }
         cout << "Khong tim thay!\n";
     }
 };
 
-class StudentManager : public Manager {
+class QuanLySinhVien : public BaseManager {
 private:
-    vector<Student> ds;
+    vector<SinhVien> danhSach;
 public:
     void hienThi() override {
         cout << "\n--- DS SINH VIEN ---\n";
-        cout << left << setw(10) << "Ma" << setw(20) << "Ten" << "Email" << endl;
-        for (int i = 0; i < ds.size(); i++) {
-            Student x = ds[i];
-            cout << left << setw(10) << x.maSV << setw(20) << x.tenSV << x.email << endl;
+        cout << left << setw(10) << "Ma"
+             << setw(20) << "Ten" << "Email" << endl;
+        for (int i = 0; i < danhSach.size(); i++) {
+            SinhVien item = danhSach[i];
+            cout << left << setw(10) << item.maSV
+                 << setw(20) << item.tenSV
+                 << item.email << endl;
         }
     }
 
     void themMoi() override {
-        Student x;
-        cout << "Ma SV: "; 
-		cin >> x.maSV; 
-		cin.ignore();
-        cout << "Ten SV: "; 
-		getline(cin, x.tenSV);
-        cout << "Email: "; 
-		cin >> x.email;
-        ds.push_back(x);
+        SinhVien item;
+        cout << "Ma SV: ";
+        cin >> item.maSV;
+        cin.ignore();
+        cout << "Ten SV: ";
+        getline(cin, item.tenSV);
+        cout << "Email: ";
+        cin >> item.email;
+        danhSach.push_back(item);
     }
 
     void xoa() override {
-        string ma; 
-		cout << "Ma SV can xoa: "; 
-		cin >> ma;
-        for (int i = 0; i < (int)ds.size(); i++) {
-            if (ds[i].maSV == ma) { 
-			ds.erase(ds.begin() + i); 
-			cout << "Da xoa!\n"; 
-			return; 
-			}
+        string ma;
+        cout << "Ma SV can xoa: ";
+        cin >> ma;
+        for (int i = 0; i < danhSach.size(); i++) {
+            if (danhSach[i].maSV == ma) {
+                danhSach.erase(danhSach.begin() + i);
+                cout << "Da xoa!\n";
+                return;
+            }
         }
         cout << "Khong tim thay!\n";
     }
 
     void capNhat() override {
-        string ma; 
-		cout << "Ma SV can sua: "; 
-		cin >> ma;
-        for (int i = 0; i < (int)ds.size(); i++) {
-            if (ds[i].maSV == ma) { 
-                cin.ignore(); 
-                cout << "Ten moi: "; 
-				getline(cin, ds[i].tenSV); 
-                cout << "Xong!\n"; 
-				return; 
+        string ma;
+        cout << "Ma SV can sua: ";
+        cin >> ma;
+        for (int i = 0; i < danhSach.size(); i++) {
+            if (danhSach[i].maSV == ma) {
+                cin.ignore();
+                cout << "Ten moi: ";
+                getline(cin, danhSach[i].tenSV);
+                cout << "Xong!\n";
+                return;
             }
         }
         cout << "Khong tim thay!\n";
     }
 };
 
-void handleMenu(Manager* mgr, string title) {
-    int choice;
+void xuLyMenu(BaseManager* quanLy, string tieuDe) {
+    int luaChon;
     do {
-        cout << "\n--- " << title << " ---\n";
+        cout << "\n--- " << tieuDe << " ---\n";
         cout << "1. Hien thi\n2. Them moi\n3. Xoa\n4. Cap nhat\n0. Quay lai\nChon: ";
-        cin >> choice;
-        switch (choice) {
-            case 1: 
-			mgr->hienThi(); 
-			break;
-            case 2: 
-			mgr->themMoi(); 
-			break;
-            case 3: 
-			mgr->xoa(); 
-			break;
-            case 4: 
-			mgr->capNhat(); 
-			break;
+        cin >> luaChon;
+        switch (luaChon) {
+            case 1: quanLy->hienThi(); break;
+            case 2: quanLy->themMoi(); break;
+            case 3: quanLy->xoa(); break;
+            case 4: quanLy->capNhat(); break;
         }
-    } while (choice != 0);
+    } while (luaChon != 0);
 }
 
-void runSystem() {
-    ClassroomManager* cMgr = new ClassroomManager();
-    StudentManager* sMgr = new StudentManager();
-    int choice;
+void chayHeThong() {
+    QuanLyLopHoc* qlLop = new QuanLyLopHoc();
+    QuanLySinhVien* qlSV = new QuanLySinhVien();
+    int luaChon;
     do {
         cout << "\n========== RIKKEI EDU ==========\n";
         cout << "1. Quan ly lop hoc\n2. Quan ly sinh vien\n0. Thoat\nChon: ";
-        cin >> choice;
-        if (choice == 1) handleMenu(cMgr, "MENU LOP HOC");
-        else if (choice == 2) handleMenu(sMgr, "MENU SINH VIEN");
-    } while (choice != 0);
-    delete cMgr; delete sMgr;
+        cin >> luaChon;
+        if (luaChon == 1) xuLyMenu(qlLop, "MENU LOP HOC");
+        else if (luaChon == 2) xuLyMenu(qlSV, "MENU SINH VIEN");
+    } while (luaChon != 0);
+    delete qlLop;
+    delete qlSV;
 }
